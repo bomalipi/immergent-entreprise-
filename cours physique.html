@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professeur Particulier</title>
+ <link rel="stylesheet" href="cours physique.css">
+</head>
+<body>
+
+<header>
+  <h1>📚 cours de Physique/ Soutien scolaire</h1>
+</header>
+<section>
+  <h2>📅 Réserver un rendez-vous</h2>
+  <label for="rdv-date">Choisissez une date :</label>
+  <input type="date" id="rdv-date">
+
+  <label for="rdv-heure">Choisissez une heure :</label>
+  <input type="time" id="rdv-heure">
+
+  <button onclick="reserverRdv()">Réserver</button>
+  <div class="confirmation" id="rdv-confirmation"></div>
+</section>
+
+<section>
+  <h2>💬 Témoignages</h2>
+  <div class="testimonial">
+    <p>"Grâce à ce professeur, j'ai remonté ma moyenne de en Physique de 8 à 17 !" - mahamed</p>
+  </div>
+  <div class="testimonial">
+    <p>"Cours très clairs et super ambiance. Je recommande à 100%." - LoÏs</p>
+  </div>
+  <div class="testimonial">
+  </div>
+</section>
+
+<section>
+  <h2>📸 Galerie</h2>
+  <div class="gallery">
+    <img src="image/escoa groupe studiant.jpg" alt="salle">
+    <img src="image/escoa les trois prof.jpg" alt="groupe">
+    <img src="image/escoa prof physique chimie.jpg" alt="Physique">
+  </div>
+</section>
+
+<footer>
+  <p>📞 Contact : professeur.soutien@gmail.com | 📍 Dakar, Sénégal</p>
+  <p>
+    💬 <a href="https://wa.me/221771234567" target="_blank">Discuter sur WhatsApp</a>
+  </p>
+  <p>&copy; 2025 Professeur Particulier. Tous droits réservés.</p>
+</footer>
+
+<script>
+  document.getElementById("formulaire").addEventListener("submit", function(e) {
+    e.preventDefault();
+    document.getElementById("confirmation").style.display = "block";
+    this.reset();
+  });
+
+  function reserverRdv() {
+    const date = document.getElementById("rdv-date").value;
+    const heure = document.getElementById("rdv-heure").value;
+    const confirmation = document.getElementById("rdv-confirmation");
+
+    if (date && heure) {
+      confirmation.style.display = "block";
+      confirmation.style.color = "green";
+      confirmation.innerText = 📆 Rendez-vous réservé pour le ${date} à ${heure};
+    } else {
+      confirmation.style.display = "block";
+      confirmation.style.color = "red";
+      confirmation.innerText = "⚠ Veuillez sélectionner une date et une heure.";
+    }
+  }
+</script>
+
+</body>
+</html>
